@@ -42,7 +42,7 @@ Linux Command : ./src/c2dec 2400 hts1a_c2_verilog.bit hts1a_c2_Verilog.raw
 Follow the steps in this README to install and run the Codec2 software in Windows/ Linux system.)
 
 # Folder : Codec2_Encoder_2400_Verilog
-Description: This folder contains all the .v and other related files to implement this project.
+**Description**: This folder contains all the .v and other related files to implement this project.
 Link: https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/Codec2_Encoder_2400_Verilog
 
 ## To run the project :
