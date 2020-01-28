@@ -11,13 +11,13 @@ Codec2 is an open-source and patent-free audio codec that operates at a compress
 4. Compare the speed of the FPGA_Codec2Encoder running on FPGA to the Codec2 encoder software implementation on RaspberryPi.
 
 # Project Specification :
-Hardware Description Language: Verilog
-Number representation: 32-bit fixed-point, 80-bit fixed-point
-Development Tool: Quartus Prime Lite Edition 16.1
-FPGA Board: Altera De2-115
-FPGA: Cyclone IV FPGA
-Device: EP4CE115F29C7
-Top-level Entity: codec2_encoder_mode2400.v 
+**Hardware Description Language**: Verilog \
+**Number representation**:         32-bit fixed-point, 80-bit fixed-point\
+**Development Tool**:              Quartus Prime Lite Edition 16.1\
+**FPGA Board**:                    Altera De2-115\
+**FPGA**:                          Cyclone IV FPGA\
+**Device**:                        EP4CE115F29C7\
+**Top-level Entity**:              codec2_encoder_mode2400.v 
 
 # Folder : Codec2_Encoder_2400_Verilog
 Description: This folder contains all the .v and other related files to implement this project.
