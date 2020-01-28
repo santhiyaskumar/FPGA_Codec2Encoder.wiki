@@ -21,7 +21,7 @@ Codec2 is an open-source and patent-free audio codec that operates at a compress
 
 # Top Module : codec2_encoder_mode2400.v 
 Description : This module encodes 3 seconds of speech data (150 frames) into 7200 bits.
-Inputs : hts1a.raw / hts2a.raw (https://svn.code.sf.net/p/freetel/code/codec2/branches/0.8/raw/)\
+Inputs : hts1a.raw / hts2a.raw (https://svn.code.sf.net/p/freetel/code/codec2/branches/0.8/raw/) \
 The .raw file has a 3 second of speech data. Speech data are processed in terms of FRAMEs, and the time interval of each FRAME is 20ms with 160 samples in 16-bit signed short data format. So, the .raw file has 150 FRAMEs. The data from each frame are written to .mif files in 32-bit fixed-point representation. So,150 on-chip RAMs are created using Quartus's IP Catalog tool and initialized using the corresponding frames. 
 
 The .mif files for hts1a.raw can be downloaded from https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/RAM_hts1a
