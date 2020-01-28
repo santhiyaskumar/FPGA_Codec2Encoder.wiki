@@ -1,4 +1,4 @@
-# Project title:
+# Project Title:
 Hardware Implementation of low-bit rate Codec, Codec2 in Verilog RTL on Cyclone IV FPGA.
 
 # Project Description:
@@ -35,7 +35,7 @@ Signal Tap Logic Analyser to test the encoded-bits output and the outputs are ex
 Later, using the prepareWriteBitsContent() and writeBitsToFile() from https://github.com/santhiyaskumar/FPGA_Codec2Encoder/blob/master/Utilities.cpp, we create a .bit file.
 
 This .bit file will be decoded using a software version of the Codec2 decoder on RaspberryPi to hear the final spoken data (raw file). The .raw files are converted to .wav files using "Switch Sound File Converter".
-https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/Speech_files has all the .raw and .wav output files. (Description in https://github.com/santhiyaskumar/FPGA_Codec2Encoder/wiki/Speech-Files)
+https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/Speech_files has all the .raw and .wav output files. (Refer the description of the folder "Speech Files" below.)
 
 Linux Command : ./src/c2dec 2400 hts1a_c2_verilog.bit hts1a_c2_Verilog.raw 
 (Check out the Codec2 Github project https://svn.code.sf.net/p/freetel/code/codec2/branches/0.8/  \
@@ -52,6 +52,21 @@ Link: https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/Codec2_En
  4. Add all files to the new project.
  5. Set "codec2_encoder_mode2400.v" as the "Top Level Entity".
  6. Compile and Program the FPGA.
+
+# Folder: Speech Files
+hts1a_c2_2400.raw and hts2a_c2_2400.raw are the Codec2 speech outputs from the software version of Codec2 executed on ARM processor in RaspberryPi 2.
+
+hts1a_c2_verilog.raw and hts1a_c2_verilog.raw are the Codec2 speech outputs from the software version where the encoded bits are from the hardware implementation of Codec2 Encoder in Verilog synthesized on Cyclone IV FPGA.
+
+hts1a_c2_2400.wav,hts2a_c2_2400.wav, hts1a_c2_verilog.wav, and hts1a_c2_verilog.wav are the corresponding .wav files for the .raw mentioned above. \
+**Link**: https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/Speech_files
+
+# File : Utilities.cpp
+**Description**: Has all the CPP helper functions written while implementing this project. Example - Decimal to 32-bit fixed point, creating .mif files, functions of the mathematical and trigonometric operations, etc. \
+**Link**: https://github.com/santhiyaskumar/FPGA_Codec2Encoder/blob/master/Utilities.cpp
+
+
+
 
 
 
