@@ -34,7 +34,7 @@ Outputs: The output from the Verilog encoder module should be 7200 bits, however
 Signal Tap Logic Analyser to test the encoded-bits output and the outputs are exported and stored in a text file.
 Later, using the prepareWriteBitsContent() and writeBitsToFile() from https://github.com/santhiyaskumar/FPGA_Codec2Encoder/blob/master/Utilities.cpp, we create a .bit file.
 
-This .bit file will be decoded using a software version of the Codec2 decoder on RaspberryPi to hear the final spoken data (raw file).   \
+This .bit file will be decoded using a software version of the Codec2 decoder on RaspberryPi to hear the final spoken data (raw file). The .raw files are converted to .wav files using "Switch Sound File Converter".
 https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/Speech_files has all the .raw and .wav output files. (Description in https://github.com/santhiyaskumar/FPGA_Codec2Encoder/wiki/Speech-Files)
 
 Linux Command : ./src/c2dec 2400 hts1a_c2_verilog.bit hts1a_c2_Verilog.raw 
