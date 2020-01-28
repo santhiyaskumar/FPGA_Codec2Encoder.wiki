@@ -19,17 +19,41 @@ Codec2 is an open-source and patent-free audio codec that operates at a compress
 **Device**:                        EP4CE115F29C7\
 **Top-level Entity**:              codec2_encoder_mode2400.v 
 
+# Top Module : codec2_encoder_mode2400.v 
+Description : This module encodes 3 seconds of speech data (150 frames) into 7200 bits.
+Inputs : hts1a.raw / hts2a.raw (https://svn.code.sf.net/p/freetel/code/codec2/branches/0.8/raw/)\
+The .raw file has a 3 second of speech data. Speech data are processed in terms of FRAMEs, and the time interval of each FRAME is 20ms with 160 samples in 16-bit signed short data format. So, the .raw file has 150 FRAMEs. The data from each frame are written to .mif files in 32-bit fixed-point representation. So,150 on-chip RAMs are created using Quartus's IP Catalog tool and initialized using the corresponding frames. 
+
+The .mif files for hts1a.raw can be downloaded from https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/RAM_hts1a
+
+The .mif files for hts2a.raw can be downloaded from 
+https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/RAM_hts2a
+
+Outputs: The output from the Verilog encoder module should be 7200 bits, however, the I/O pins are limited to 529, we record the outputs in terms of 10 frames at a time. 
+
+Signal Tap Logic Analyser to test the encoded-bits output and the outputs are exported and stored in a text file.
+Later, using the prepareWriteBitsContent() and writeBitsToFile() from https://github.com/santhiyaskumar/FPGA_Codec2Encoder/blob/master/Utilities.cpp, we create a .bit file.
+
+This .bit file will be decoded using a software version of the Codec2 decoder on RaspberryPi to hear the final spoken data (raw file).   \
+https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/Speech_files has all the .raw and .wav output files. (Description in https://github.com/santhiyaskumar/FPGA_Codec2Encoder/wiki/Speech-Files)
+
+Linux Command : ./src/c2dec 2400 hts1a_c2_verilog.bit hts1a_c2_Verilog.raw 
+(Check out the Codec2 Github project https://svn.code.sf.net/p/freetel/code/codec2/branches/0.8/  \
+Follow the steps in this README to install and run the Codec2 software in Windows/ Linux system.)
+
 # Folder : Codec2_Encoder_2400_Verilog
 Description: This folder contains all the .v and other related files to implement this project.
 Link: https://github.com/santhiyaskumar/FPGA_Codec2Encoder/tree/master/Codec2_Encoder_2400_Verilog
 
 ## To run the project :
  1. Download all the files under the folder "Codec2_Encoder_2400_Verilog".
- 2. Create a new project in Quartus Prime Lite Edition.
+ 2. Create a new project in Quartus Prime Lite software.
  3. Choose the device. 
  4. Add all files to the new project.
  5. Set "codec2_encoder_mode2400.v" as the "Top Level Entity".
  6. Compile and Program the FPGA.
+
+
 
 
 
